@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Screen Test API Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: radial-gradient(
+          circle at top right,
+          #1e293b,
+          #0f172a 45%,
+          #020617
+        );
+        min-height: 100vh;
+        color: #fff;
+        padding: 32px;
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        width: 500px;
+        height: 500px;
+        background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        filter: blur(120px);
+        opacity: 0.18;
+        top: -120px;
+        right: -120px;
+        z-index: -1;
+      }
+      .container {
+        max-width: 100%;
+        margin: auto;
+      }
+      .hero {
+        text-align: center;
+        margin-bottom: 40px;
+        animation: fadeIn 0.8s ease;
+      }
+      .hero h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        background: linear-gradient(90deg, #60a5fa, #c084fc);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 12px;
+      }
+      .hero p {
+        color: #cbd5e1;
+        font-size: 1.05rem;
+        max-width: 760px;
+        margin: auto;
+        line-height: 1.7;
+      }
+      .status-bar {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        margin-top: 22px;
+        flex-wrap: wrap;
+      }
+      .badge {
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(12px);
+        font-size: 0.9rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(560px, 1fr));
+        gap: 28px;
+      }
+      .card {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(18px);
+        border-radius: 28px;
+        padding: 28px;
+        box-shadow: 0 20px 80px rgba(0, 0, 0, 0.35);
+        transition: 0.35s ease;
+        animation: slideUp 0.7s ease;
+      }
+      .card:hover {
+        transform: translateY(-6px);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+      .icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6rem;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        box-shadow: 0 12px 24px rgba(59, 130, 246, 0.35);
+      }
+      .card h2 {
+        font-size: 1.45rem;
+        font-weight: 700;
+      }
+      .description {
+        color: #cbd5e1;
+        line-height: 1.7;
+        margin-bottom: 18px;
+      }
+      .input-wrap {
+        margin-bottom: 18px;
+      }
+      input[type="text"] {
+        width: 100%;
+        padding: 16px 18px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(15, 23, 42, 0.75);
+        color: white;
+        font-size: 1rem;
+        outline: none;
+        transition: 0.25s;
+      }
+      input[type="text"]:focus {
+        border-color: #60a5fa;
+        box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.18);
+      }
+      .checkbox-grid {
+        display: grid;
+        gap: 12px;
+        margin: 18px 0;
+      }
+      .check-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      input[type="checkbox"] {
+        transform: scale(1.35);
+        accent-color: #60a5fa;
+      }
+      .buttons {
+        display: flex;
+        gap: 14px;
+        margin: 18px 0;
+      }
+      button {
+        flex: 1;
+        padding: 15px;
+        border: none;
+        border-radius: 16px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.25s;
+      }
+      .primary {
+        background: linear-gradient(135deg, #3b82f6, #7c3aed);
+        color: white;
+      }
+      .primary:hover {
+        transform: scale(1.02);
+      }
+      .secondary {
+        background: rgba(255, 255, 255, 0.08);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .secondary:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
+      .examples {
+        padding: 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: #cbd5e1;
+        line-height: 1.8;
+        font-size: 0.95rem;
+      }
+      .response-card {
+        margin-top: 22px;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: #020817;
+      }
+      .response-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 18px;
+        background: linear-gradient(90deg, #0f172a, #1e293b);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .response-header h3 {
+        font-size: 0.95rem;
+        color: #93c5fd;
+      }
+      .copy-btn {
+        padding: 8px 14px;
+        font-size: 0.85rem;
+        border-radius: 10px;
+        background: #1e293b;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+      pre {
+        margin: 0;
+        padding: 22px;
+        min-height: 220px;
+        font-size: 0.95rem;
+        line-height: 1.8;
+        color: #dbeafe;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-family: "Consolas", monospace;
+      }
+      .loader {
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        vertical-align: middle;
+        margin-right: 10px;
+      }
+      .toast {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        padding: 14px 20px;
+        border-radius: 14px;
+        font-weight: 600;
+        z-index: 1000;
+        display: none;
+      }
+      .toast.success {
+        background: #16a34a;
+      }
+      .toast.error {
+        background: #dc2626;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes slideUp {
+        from {
+          transform: translateY(20px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      @media (max-width: 768px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+        body {
+          padding: 18px;
+        }
+        .card {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toast" id="toast"></div>
+    <div class="container">
+      <div class="hero">
+        <h1>Screen Test API Dashboard</h1>
+        <p>
+          Interactive preview for both assignment tasks with real-time API
+          integration, validation handling, and elegant response visualization.
+        </p>
+        <div class="status-bar">
+          <div class="badge">⚡ Spring Boot 3.5.5</div>
+          <div class="badge">☕ Java 17</div>
+          <div class="badge">🗄️ H2 Database</div>
+          <div class="badge">🌐 Live Open-Meteo API</div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="icon">✍️</div>
+            <div>
+              <h2>Task 1: Text Replacement API</h2>
+            </div>
+          </div>
+          <p class="description">
+            Transforms input text according to assignment rules. Great for
+            quickly validating edge cases and replacement behavior.
+          </p>
+          <div class="input-wrap">
+            <input
+              type="text"
+              id="replaceText"
+              placeholder="Enter text e.g. elephant"
+            />
+          </div>
+          <div class="buttons">
+            <button class="primary" onclick="testReplace()">
+              Test Replace API
+            </button>
+            <button class="secondary" onclick="resetReplace()">Reset</button>
+          </div>
+          <div class="examples">
+            <strong>Examples:</strong><br />
+            elephant → *lephan$<br />
+            abc → *b$<br />
+            hi → empty response<br />
+            a → 400 error
+          </div>
+          <div class="response-card">
+            <div class="response-header">
+              <h3>API Response</h3>
+              <button class="copy-btn" onclick="copyResponse('replaceResult')">
+                Copy
+              </button>
+            </div>
+            <pre id="replaceResult">Ready for testing...</pre>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="icon">🌦️</div>
+            <div>
+              <h2>Task 2: Forecast API</h2>
+            </div>
+          </div>
+          <p class="description">
+            Fetches live weather forecast from external API, processes maximum
+            values, and stores results in H2 database.
+          </p>
+          <div class="checkbox-grid">
+            <div class="check-item">
+              <input type="checkbox" id="temp" checked /><span
+                >Include Maximum Temperature</span
+              >
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="humidity" checked /><span
+                >Include Maximum Humidity</span
+              >
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="wind" checked /><span
+                >Include Maximum Wind Speed</span
+              >
+            </div>
+          </div>
+          <div class="buttons">
+            <button class="primary" onclick="testForecast()">
+              Fetch Forecast
+            </button>
+            <button class="secondary" onclick="resetForecast()">Reset</button>
+          </div>
+          <div class="response-card">
+            <div class="response-header">
+              <h3>API Response</h3>
+              <button class="copy-btn" onclick="copyResponse('forecastResult')">
+                Copy
+              </button>
+            </div>
+            <pre id="forecastResult">Ready for API request...</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      function showToast(msg, type = "success") {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.className = "toast " + type;
+        toast.style.display = "block";
+        setTimeout(() => (toast.style.display = "none"), 2500);
+      }
+      function formatJson(data) {
+        return JSON.stringify(data, null, 2);
+      }
+      async function testReplace() {
+        const text = document.getElementById("replaceText").value.trim();
+        const box = document.getElementById("replaceResult");
+        if (!text) {
+          showToast("Please enter text", "error");
+          return;
+        }
+        box.innerHTML = '<span class="loader"></span> Processing request...';
+        try {
+          const res = await fetch(
+            `/api/v1/replace?text=${encodeURIComponent(text)}`,
+          );
+          if (res.ok) {
+            const data = await res.text();
+            box.textContent = data || "200 OK (Empty Response)";
+            showToast("Task 1 executed successfully");
+          } else {
+            const err = await res.json();
+            box.textContent = formatJson(err);
+            showToast("Task 1 failed", "error");
+          }
+        } catch (e) {
+          box.textContent = e.message;
+          showToast("Network error", "error");
+        }
+      }
+      function resetReplace() {
+        document.getElementById("replaceText").value = "";
+        document.getElementById("replaceResult").textContent =
+          "Ready for testing...";
+      }
+      async function testForecast() {
+        const box = document.getElementById("forecastResult");
+        box.innerHTML =
+          '<span class="loader"></span> Fetching live forecast...';
+        const payload = {
+          addTemprature: temp.checked,
+          addHumidity: humidity.checked,
+          addWindSpeed: wind.checked,
+        };
+        try {
+          const res = await fetch("/api/v1/forcast", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          box.textContent = formatJson(data);
+          showToast(
+            res.ok
+              ? "Forecast fetched successfully"
+              : "Forecast request failed",
+            res.ok ? "success" : "error",
+          );
+        } catch (e) {
+          box.textContent = e.message;
+          showToast("Network error", "error");
+        }
+      }
+      function resetForecast() {
+        temp.checked = true;
+        humidity.checked = true;
+        wind.checked = true;
+        forecastResult.textContent = "Ready for API request...";
+      }
+      function copyResponse(id) {
+        navigator.clipboard.writeText(document.getElementById(id).textContent);
+        showToast("Response copied");
+      }
+    </script>
+  </body>
+</html>
