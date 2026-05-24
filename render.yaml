@@ -1,7 +1,7 @@
 services:
   - type: web
     name: screen-test-api-dashboard
-    runtime: java
+    env: docker
     plan: free
     buildCommand: ./mvnw clean install
     startCommand: java -jar target/screen-test-0.0.1-SNAPSHOT.jar
